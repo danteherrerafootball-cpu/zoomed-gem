@@ -1,0 +1,294 @@
+.res-screen {
+  min-height: 100dvh;
+  background-color: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.res-topbar {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  height: 58px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.res-topbar__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink-muted);
+}
+
+.res-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: rgba(26, 22, 18, 0.08);
+}
+
+.res-segmented__tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.res-segmented__tab.is-active {
+  background-color: var(--polaroid);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(26, 22, 18, 0.1);
+}
+
+.res-stage {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Comparison card with staggered entrance (< 900ms total) */
+.res-comparison {
+  position: relative;
+  width: min(100%, 420px);
+  padding-bottom: 84px;
+}
+
+.res-full-figure {
+  margin: 0;
+  width: 73%;
+  animation: resPhotoIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.res-full-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #1a1612;
+  box-shadow: 0 12px 28px rgba(26, 22, 18, 0.15);
+}
+
+.res-full-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.res-yellow-rect {
+  position: absolute;
+  border-radius: 10px;
+  border: 2.5px solid var(--yellow);
+  box-shadow: 0 0 14px rgba(255, 214, 10, 0.4);
+  pointer-events: none;
+  animation: resRectIn 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 160ms both;
+}
+
+.res-caption {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--ink-muted);
+}
+
+.res-caption--left {
+  padding-left: 4px;
+}
+
+/* Hand-drawn curved arrow */
+.res-arrow {
+  position: absolute;
+  left: 26%;
+  bottom: 42px;
+  width: 96px;
+  height: 76px;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.res-arrow__path {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: resArrowDraw 500ms ease-out 220ms forwards;
+}
+
+.res-arrow__head {
+  opacity: 0;
+  animation: resHeadIn 160ms ease-out 620ms forwards;
+}
+
+/* Tilted polaroid overlapping lower-right */
+.res-polaroid-wrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  width: 52%;
+  z-index: 4;
+  animation: resPolaroidIn 360ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+.res-polaroid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 0;
+  border: none;
+  border-radius: 3px;
+  background-color: var(--polaroid);
+  box-shadow: var(--shadow-card);
+  transform: rotate(3deg);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+
+.res-polaroid:hover {
+  transform: rotate(2deg) translateY(-2px);
+}
+
+.res-polaroid__photo-wrap {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #1a1612;
+}
+
+.res-polaroid__img {
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  object-fit: cover;
+  display: block;
+}
+
+.res-polaroid__caption {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* Single photo view (Original / Framed / Scan-Off) */
+.res-single {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.res-single__img {
+  max-width: 100%;
+  max-height: 66dvh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  display: block;
+}
+
+/* Bottom action bar */
+.res-actions {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 20px 24px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .res-comparison {
+    width: min(100%, 490px);
+    padding-bottom: 96px;
+  }
+
+  .res-arrow {
+    left: 27%;
+    bottom: 48px;
+    width: 110px;
+    height: 86px;
+  }
+
+  .res-polaroid__img {
+    max-height: 340px;
+  }
+}
+
+@keyframes resPhotoIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes resRectIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes resArrowDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes resHeadIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes resPolaroidIn {
+  from {
+    opacity: 0;
+    transform: translate(12px, 18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}

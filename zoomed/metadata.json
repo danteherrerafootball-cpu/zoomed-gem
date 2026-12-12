@@ -1,0 +1,6 @@
+{
+  "name": "Zoomed",
+  "description": "What you see. What Zoomed sees. A mobile-first camera that finds the best shot hiding inside the scene.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
